@@ -1,0 +1,30 @@
+[
+  {
+    "slug": "jaansi-parsa",
+    "name": "Jaansi Parsa",
+    "tagline": "professional frolicker, EECS '28",
+    "bio": "",
+    "avatar": "/images/author-images/jaansi.png"
+  },
+  {
+    "slug": "mclaren-tsang",
+    "name": "Mclaren Tsang",
+    "tagline": "Manifesting D1 Robotics Engineer, EECS '29",
+    "bio": "Cameron’s roommate, Aspiring robotics engineer, F1 fanatic, Casual D10 hooper, D1 yapper. Grew up in Hong Kong, studied in the UK, international2 , can’t function without 8 hours of sleep",
+    "avatar": "/images/author-images/mclaren.png"
+  },
+  {
+    "slug": "vamika-singhal",
+    "name": "Vamika Singhal",
+    "tagline": "",
+    "bio": "",
+    "avatar": null
+  },
+  {
+    "slug": "cyriana-lara",
+    "name": "Cyriana Lara",
+    "tagline": "",
+    "bio": "",
+    "avatar": null
+  }
+]

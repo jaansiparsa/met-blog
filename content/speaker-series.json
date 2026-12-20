@@ -1,0 +1,97 @@
+{
+  "title": "Founder Speaker Series",
+  "tagline": "Fireside chats, open Q&A, and private dinners with the founders behind some of the most ambitious companies in tech.",
+  "days": "Thursdays, 6:00–7:30 pm",
+  "start": "2027-01-28",
+  "end": "2027-04-15",
+  "where": "Jarvis Auditorium",
+  "units": "2 units",
+  "openTo": "UC Berkeley students, all majors",
+  "contact": "met-pres@berkeley.edu",
+  "applyUrl": "https://docs.google.com/forms/d/10NfPM5Z0hA64Cvk53UH7Cw-w_33xwMwlI8Klixgz7yI/viewform",
+  "questionsUrl": "https://forms.gle/yHLXGCpNoqiZH9Li6",
+  "moderators": [
+    "David Kwon",
+    "Jaansi Parsa",
+    "Erfan Ballew"
+  ],
+  "speakers": [
+    {
+      "slug": "michele-catasta",
+      "name": "Michele Catasta",
+      "role": "President",
+      "company": "Replit",
+      "photo": "/images/speakers/michele-catasta.jpg"
+    },
+    {
+      "slug": "ali-ghodsi",
+      "name": "Ali Ghodsi",
+      "role": "Founder & CEO",
+      "company": "Databricks",
+      "photo": "/images/speakers/ali-ghodsi.jpg"
+    },
+    {
+      "slug": "lachy-groom",
+      "name": "Lachy Groom",
+      "role": "Founder",
+      "company": "Physical Intelligence",
+      "photo": "/images/speakers/lachy-groom.jpg"
+    },
+    {
+      "slug": "karol-hausman",
+      "name": "Karol Hausman",
+      "role": "Founder & CEO",
+      "company": "Physical Intelligence",
+      "photo": "/images/speakers/karol-hausman.jpg"
+    },
+    {
+      "slug": "jacob-kimmel",
+      "name": "Jacob Kimmel",
+      "role": "Founder & CEO",
+      "company": "NewLimit",
+      "photo": "/images/speakers/jacob-kimmel.jpg"
+    },
+    {
+      "slug": "yash-patil",
+      "name": "Yash Patil",
+      "role": "Founder",
+      "company": "Applied Compute",
+      "photo": "/images/speakers/yash-patil.jpg"
+    },
+    {
+      "slug": "owen-rapaport",
+      "name": "Owen Rapaport",
+      "role": "Founder & CEO",
+      "company": "Erebor",
+      "photo": "/images/speakers/owen-rapaport.jpg"
+    },
+    {
+      "slug": "jerry-tworek",
+      "name": "Jerry Tworek",
+      "role": "Founder & CEO",
+      "company": "Core Automation",
+      "photo": "/images/speakers/jerry-tworek.jpg"
+    },
+    {
+      "slug": "gavin-uberti",
+      "name": "Gavin Uberti",
+      "role": "Founder & CEO",
+      "company": "Etched",
+      "photo": "/images/speakers/gavin-uberti.jpg"
+    },
+    {
+      "slug": "rob-wachen",
+      "name": "Rob Wachen",
+      "role": "Founder & President",
+      "company": "Etched",
+      "photo": "/images/speakers/rob-wachen.jpg"
+    },
+    {
+      "slug": "qasar-younis",
+      "name": "Qasar Younis",
+      "role": "Founder & CEO",
+      "company": "Applied Intuition",
+      "photo": "/images/speakers/qasar-younis.jpg"
+    }
+  ]
+}

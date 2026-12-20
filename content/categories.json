@@ -1,0 +1,27 @@
+[
+  {
+    "slug": "career",
+    "name": "Career",
+    "description": "Career development, internships, and job experiences"
+  },
+  {
+    "slug": "classes",
+    "name": "Classes",
+    "description": "Academic coursework and class experiences in the M.E.T. program"
+  },
+  {
+    "slug": "community",
+    "name": "Community",
+    "description": "M.E.T. community events, connections, and culture"
+  },
+  {
+    "slug": "entrepreneurship",
+    "name": "Entrepreneurship",
+    "description": "Entrepreneurship and startup experiences"
+  },
+  {
+    "slug": "extracurriculars",
+    "name": "Extracurriculars",
+    "description": "Student activities, clubs, and organizations"
+  }
+]

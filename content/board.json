@@ -1,0 +1,60 @@
+{
+  "photo": "/images/board/student-board-2026.jpg",
+  "about": "The M.E.T. Student Board represents the students of UC Berkeley's Management, Entrepreneurship & Technology program. We focus on social integration, professional development, academic excellence, and outreach.",
+  "roles": [
+    {
+      "role": "Co-Presidents",
+      "email": "met-pres@berkeley.edu",
+      "people": [
+        "Jaansi Parsa, M.E.T. '28",
+        "Erfan Ballew, M.E.T. '28"
+      ]
+    },
+    {
+      "role": "Co-VPs of Marketing & Engagement",
+      "email": "met-vp-mrktg-and-engagement@berkeley.edu",
+      "people": [
+        "Cyriana Lara, M.E.T. '29",
+        "Jiayi Ji, M.E.T. '29"
+      ]
+    },
+    {
+      "role": "VP of External Relations",
+      "email": "met-vp-external-affairs@berkeley.edu",
+      "people": [
+        "Veer Sahasi, M.E.T. '29"
+      ]
+    },
+    {
+      "role": "Co-VPs of Diversity, Equity & Inclusion",
+      "email": "met-vp-dei@berkeley.edu",
+      "people": [
+        "Ishita Samadhiya, M.E.T. '29",
+        "Neha Gadde, M.E.T. '29"
+      ]
+    },
+    {
+      "role": "VP of Social Integration",
+      "email": "met-vp-social@berkeley.edu",
+      "people": [
+        "Kabi Swamy, M.E.T. '29"
+      ]
+    },
+    {
+      "role": "Co-VPs of Student Resources",
+      "email": "met-vp-internal-affairs@berkeley.edu",
+      "people": [
+        "Vamika Singhal, M.E.T. '29",
+        "Asmi Sawant, M.E.T. '29"
+      ]
+    },
+    {
+      "role": "Co-VPs of Finance",
+      "email": "met-vp-finance@berkeley.edu",
+      "people": [
+        "Tiffany Ling, M.E.T. '29",
+        "Sania Biddurukontam, M.E.T. '29"
+      ]
+    }
+  ]
+}

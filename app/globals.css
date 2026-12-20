@@ -1,293 +1,222 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #1a1a1a;
-  --muted: #6b7280;
-  --border: #e5e7eb;
-  --accent: #002676;
-  /* Berkeley Blue */
-  --gold: #FDB515;
-  /* California Gold */
-  --berkeley-blue: #002676;
-  --california-gold: #FDB515;
+/*
+  One spot color. Everything typographic is printed in Berkeley Blue ink on white;
+  photographs are the only other color on the page. Gold marks interaction only:
+  selection, keyboard focus, the current page.
+*/
+@theme {
+  --color-ink: #002676;
+  --color-ink-soft: #4a5a86;
+  --color-paper: #ffffff;
+  --color-wash: #edf1f8;
+  --color-line: rgb(0 38 118 / 0.16);
+  --color-gold: #fdb515;
+
+  --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
-  --color-border: var(--border);
-  --color-accent: var(--accent);
-  --color-gold: var(--gold);
-  --color-berkeley-blue: var(--berkeley-blue);
-  --color-california-gold: var(--california-gold);
-  --font-ibm-plex-sans: var(--font-ibm-plex-sans);
-  --font-roboto: var(--font-roboto);
-  --font-playfair-display: var(--font-playfair-display);
+:root {
+  color-scheme: light;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 6rem;
 }
 
 body {
-  background: var(--background);
-  background-image:
-    linear-gradient(to right, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
-  background-size: 20px 20px;
-  color: var(--foreground);
-  font-family: var(--font-roboto), system-ui, sans-serif;
-  line-height: 1.6;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01";
+  text-rendering: optimizeLegibility;
 }
 
-/* Hand-drawn feel for polaroid cards */
-@keyframes float {
+::selection {
+  background: var(--color-gold);
+  color: var(--color-ink);
+}
 
-  0%,
-  100% {
-    transform: translateY(0px) rotate(-1deg);
+:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Shared link treatment for links that sit inside running text. */
+.link {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: var(--color-line);
+  transition: text-decoration-color 150ms;
+}
+.link:hover {
+  text-decoration-color: currentColor;
+}
+
+/* Wrapper widths. */
+.wrap {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 48rem) {
+  .wrap {
+    padding-inline: 2rem;
   }
-
-  50% {
-    transform: translateY(-5px) rotate(1deg);
-  }
 }
 
-.polaroid-card {
-  animation: float 6s ease-in-out infinite;
-}
-
-/* Hand-drawn border effect */
-.hand-drawn {
-  border: 2px solid #000;
-  border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
-}
-
-/* IBM Plex Sans for headings and navigation */
+/* Headline balance where supported. */
 h1,
 h2,
-h3,
-h4,
-h5,
-h6,
-.font-heading {
-  font-family: var(--font-ibm-plex-sans), system-ui, sans-serif;
-  color: var(--berkeley-blue);
+h3 {
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
 }
 
-/* Navigation uses IBM Plex Sans */
-nav,
-nav a,
-.font-nav {
-  font-family: var(--font-ibm-plex-sans), system-ui, sans-serif;
-  color: var(--berkeley-blue);
-}
-
-a {
-  color: var(--berkeley-blue);
-  text-decoration: none;
-  transition: color 0.2s;
-}
-
-a:hover {
-  color: var(--california-gold);
-}
-
-
-/* Prose styles for markdown content */
+/* ---------- Long-form reading (posts, events, spotlights) ---------- */
 .prose {
-  color: var(--foreground);
-  font-family: var(--font-roboto), system-ui, sans-serif;
-  line-height: 1.8;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  line-height: 1.65;
+  font-optical-sizing: auto;
+  max-width: 34em; /* ~66 characters */
 }
-
-.prose h1,
+@media (min-width: 48rem) {
+  .prose {
+    font-size: 1.25rem;
+  }
+}
+.prose > * + * {
+  margin-top: 1.1em;
+}
 .prose h2,
 .prose h3,
-.prose h4,
-.prose h5,
-.prose h6 {
-  font-family: var(--font-ibm-plex-sans), system-ui, sans-serif;
-  color: var(--berkeley-blue);
-  font-weight: bold;
-  margin-top: 2em;
-  margin-bottom: 1em;
-  line-height: 1.3;
+.prose h4 {
+  font-family: var(--font-sans);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin-top: 2.2em;
 }
-
-.prose h1 {
-  font-size: 2.25em;
-}
-
 .prose h2 {
-  font-size: 1.875em;
-  margin-top: 2.5em;
+  font-size: 1.6rem;
+  font-weight: 700;
 }
-
 .prose h3 {
-  font-size: 1.5em;
+  font-size: 1.3rem;
+  font-weight: 700;
 }
-
-.prose p {
-  margin-bottom: 1.5em;
-  margin-top: 0;
-  font-size: 1.1em;
-  line-height: 1.8;
-  color: #1a1a1a;
+.prose h4 {
+  font-size: 1.05rem;
+  font-weight: 600;
 }
-
-.prose p:first-child {
-  margin-top: 0 !important;
+.prose h2 + *,
+.prose h3 + *,
+.prose h4 + * {
+  margin-top: 0.6em;
 }
-
+.prose a {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.prose strong {
+  font-weight: 600;
+}
 .prose ul,
 .prose ol {
-  margin-bottom: 1.5em;
-  padding-left: 2.5em;
-  list-style-position: outside;
+  padding-left: 1.3em;
 }
-
 .prose ul {
-  list-style-type: disc;
+  list-style: disc;
 }
-
 .prose ol {
-  list-style-type: decimal;
+  list-style: decimal;
 }
-
-.prose li {
-  margin-bottom: 0.75em;
-  line-height: 1.8;
-  display: list-item;
+.prose li + li,
+.prose li > ul,
+.prose li > ol {
+  margin-top: 0.35em;
 }
-
-/* Force list markers to show (Tailwind preflight resets them) */
-.post-content .prose ol,
-.prose ol {
-  list-style-type: decimal !important;
+.prose li::marker {
+  color: var(--color-ink-soft);
+  font-family: var(--font-sans);
+  font-size: 0.85em;
 }
-
-.post-content .prose ul,
-.prose ul {
-  list-style-type: disc !important;
-}
-
-.prose a {
-  color: var(--berkeley-blue);
-  text-decoration: underline;
-}
-
-.prose a:hover {
-  color: var(--california-gold);
-}
-
-.prose code {
-  background-color: rgba(0, 0, 0, 0.05);
-  padding: 0.2em 0.4em;
-  border-radius: 0.25rem;
-  font-size: 0.9em;
-}
-
-.prose pre {
-  background-color: rgba(0, 0, 0, 0.05);
-  padding: 1em;
-  border-radius: 0.5rem;
-  overflow-x: auto;
-  margin-bottom: 1.5em;
-}
-
-.prose pre code {
-  background-color: transparent;
-  padding: 0;
-}
-
-.prose blockquote {
-  border-left: 4px solid var(--california-gold);
-  padding-left: 1em;
-  margin-left: 0;
-  margin-bottom: 1.5em;
-  font-style: italic;
-  color: var(--muted);
-}
-
 .prose img {
-  max-width: 100%;
+  width: 100%;
   height: auto;
-  border-radius: 0.5rem;
-  margin: 2em 0;
+  border-radius: 4px;
+  background: var(--color-wash);
 }
-
+/* An image alone in a paragraph gets room to breathe. */
+.prose p:has(> img) {
+  margin-block: 1.8em;
+}
+.prose blockquote {
+  border-left: 2px solid var(--color-ink);
+  padding-left: 1.1em;
+  font-style: italic;
+}
 .prose hr {
-  border: none;
-  border-top: 1px solid var(--border);
-  margin: 2em 0;
+  border: 0;
+  height: 1px;
+  background: var(--color-line);
+  margin-block: 2.5em;
 }
 
-/* Post content specific styles */
-.post-content {
-  font-size: 1.1em;
-  line-height: 1.8;
-}
-
-.post-content>*:first-child {
-  margin-top: 0.5em !important;
-}
-
-.post-content .prose>*:first-child {
-  margin-top: 0.5em !important;
-}
-
-/* Gallery card flip effect */
-.backface-hidden {
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-
-/* Hero component styles */
-.hero-engineering {
-  color: #000000;
-}
-
-.hero-meets {
-  font-size: 0.75em;
-}
-
-.hero-meets-color {
-  color: #FDB515;
-}
-
-.hero-business {
-  color: #002676;
-}
-
-/* Scroll reveal animations */
-.scroll-reveal {
-  opacity: 0;
-  transform: translateY(50px);
-}
-
-.scroll-reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-@keyframes cycling-slide-in {
-  from {
-    opacity: 0;
-    transform: translateY(-15px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
+/* ---------- Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
   }
 }
 
-@keyframes cycling-fade-out {
-  from {
-    opacity: 1;
+/* ---------- Homepage photo marquee (driven by PhotoMarquee.tsx) ---------- */
+.marquee-viewport {
+  overflow-x: auto;
+  overscroll-behavior-x: contain; /* a sideways swipe moves the photos, not browser history */
+  scrollbar-width: none;
+  cursor: grab;
+  user-select: none;
+}
+.marquee-viewport::-webkit-scrollbar {
+  display: none;
+}
+.marquee-viewport[data-dragging] {
+  cursor: grabbing;
+}
+.marquee-viewport:focus-visible {
+  outline-offset: -3px;
+}
+.marquee-track {
+  display: flex;
+  gap: 1.25rem;
+  width: max-content;
+  padding-right: 1.25rem; /* keeps the gap at the seam, so one copy is exactly half the track */
+}
+/* Reduced motion: no drift, just a row you can scroll yourself. */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-viewport {
+    scrollbar-width: thin;
   }
+  .marquee-track {
+    padding-inline: 1.25rem;
+  }
+  .marquee-track > [aria-hidden] {
+    display: none;
+  }
+}
 
-  to {
-    opacity: 0;
-  }
+dialog::backdrop {
+  background: rgb(0 18 56 / 0.92);
 }

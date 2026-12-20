@@ -1,43 +1,46 @@
+import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { getCategoryBySlug, getPostsByCategory } from '@/lib/utils/db'
-import { PostCard } from '@/components/blog/PostCard'
+import Link from 'next/link'
+import { getCategories, getPosts } from '@/lib/content'
+import { PageHeader } from '@/components/PageHeader'
+import { StoryList } from '@/components/StoryList'
+import { CategoryNav } from '../../blogs/CategoryNav'
 
-interface CategoryPageProps {
-  params: Promise<{ slug: string }>
+type Props = { params: Promise<{ slug: string }> }
+
+export const dynamicParams = false
+export function generateStaticParams() {
+  return getCategories().map((c) => ({ slug: c.slug }))
 }
 
-export default async function CategoryPage({ params }: CategoryPageProps) {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
-  const [category, posts] = await Promise.all([
-    getCategoryBySlug(slug),
-    getPostsByCategory(slug),
-  ])
+  const cat = getCategories().find((c) => c.slug === slug)
+  return { title: cat ? `${cat.name} stories` : 'Stories' }
+}
 
-  if (!category) {
-    notFound()
-  }
+export default async function CategoryPage({ params }: Props) {
+  const { slug } = await params
+  const cat = getCategories().find((c) => c.slug === slug)
+  if (!cat) notFound()
+  const posts = getPosts().filter((p) => p.categories.some((c) => c.slug === slug))
 
   return (
-    <div className="container mx-auto px-4 py-12">
-      <header className="mb-8">
-        <h1 className="text-4xl font-bold mb-4">{category.name}</h1>
-        {category.description && (
-          <p className="text-xl text-muted">{category.description}</p>
+    <>
+      <PageHeader title={cat.name} intro={cat.description}>
+        <CategoryNav current={slug} />
+      </PageHeader>
+      <div className="wrap">
+        {posts.length > 0 ? (
+          <StoryList posts={posts} />
+        ) : (
+          <p className="max-w-xl font-serif text-[1.25rem] text-ink-soft">
+            No {cat.name.toLowerCase()} stories yet.{' '}
+            <Link href="/blogs/" className="link text-ink">Read all stories</Link>, or{' '}
+            <a href="mailto:met-vp-mrktg-and-engagement@berkeley.edu" className="link text-ink">pitch one to the board</a>.
+          </p>
         )}
-      </header>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {posts.map((post) => (
-          <PostCard key={post.id} post={post} />
-        ))}
       </div>
-      {posts.length === 0 && (
-        <p className="text-muted text-center py-12">
-          No posts in this category yet.
-        </p>
-      )}
-    </div>
+    </>
   )
 }
-
-

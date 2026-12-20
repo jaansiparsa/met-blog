@@ -1,50 +1,50 @@
-import type { Metadata } from "next";
-import { IBM_Plex_Sans, Roboto, Playfair_Display } from "next/font/google";
-import "./globals.css";
-import { Header } from "@/components/ui/Header";
-import { Footer } from "@/components/ui/Footer";
+import type { Metadata } from 'next'
+import { Newsreader, Schibsted_Grotesk } from 'next/font/google'
+import './globals.css'
+import { Header } from '@/components/Header'
+import { Footer } from '@/components/Footer'
 
-const ibmPlexSans = IBM_Plex_Sans({
-  variable: "--font-ibm-plex-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
+const newsreader = Newsreader({
+  variable: '--font-newsreader',
+  subsets: ['latin'],
+  style: ['normal', 'italic'],
+  axes: ['opsz'],
+  display: 'swap',
+})
 
-const roboto = Roboto({
-  variable: "--font-roboto",
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  display: "swap",
-});
-
-const playfairDisplay = Playfair_Display({
-  variable: "--font-playfair-display",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-  style: ["normal", "italic"],
-});
+const schibsted = Schibsted_Grotesk({
+  variable: '--font-schibsted',
+  subsets: ['latin'],
+  display: 'swap',
+})
 
 export const metadata: Metadata = {
-  title: "Discover M.E.T.",
-  description: "Student perspectives on the M.E.T. program",
-};
+  // Set SITE_URL at build time (e.g. https://metstudents.studentorg.berkeley.edu) for correct share previews.
+  metadataBase: process.env.SITE_URL ? new URL(process.env.SITE_URL) : undefined,
+  title: {
+    default: 'M.E.T. Student Board, UC Berkeley',
+    template: '%s | M.E.T. Student Board',
+  },
+  description:
+    "Events, student stories, and news from the student board of UC Berkeley's Management, Entrepreneurship & Technology program.",
+}
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body
-        className={`${ibmPlexSans.variable} ${roboto.variable} ${playfairDisplay.variable} antialiased flex flex-col min-h-screen`}
-      >
+    <html lang="en" className={`${newsreader.variable} ${schibsted.variable}`}>
+      <body className="flex min-h-screen flex-col antialiased">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-paper focus:px-4 focus:py-2"
+        >
+          Skip to content
+        </a>
         <Header />
-        <main className="flex-1">{children}</main>
+        <main id="main" className="flex-1">
+          {children}
+        </main>
         <Footer />
       </body>
     </html>
-  );
+  )
 }

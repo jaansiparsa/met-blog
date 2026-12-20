@@ -1,0 +1,42 @@
+[
+  {
+    "kind": "press",
+    "outlet": "NYSE / theCUBE",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/e/e8/NYSE_Logo_2022.svg",
+    "date": "2026-03-24",
+    "title": "Prof. Chaudhari on how M.E.T. prepares students in the AI age",
+    "url": "https://www.thecube.net/events/nyse/moe-series/content/Videos/c6f6b2c1-afc1-471c-90c9-30bdab72d828"
+  },
+  {
+    "kind": "press",
+    "outlet": "Bloomberg",
+    "logo": "/logos/BloombergLogo.png",
+    "date": "2019-03-08",
+    "title": "The Fast Track to Being a CEO Engineer",
+    "url": "https://www.bloomberg.com/news/articles/2019-03-08/the-fast-track-to-being-a-ceo-engineer"
+  },
+  {
+    "kind": "press",
+    "outlet": "East Bay Times",
+    "logo": "/logos/EastBayTimesLogo.png",
+    "date": "2017-09-08",
+    "title": "New UC Berkeley program aims to fast-track path to Silicon Valley C-Suites",
+    "url": "https://www.eastbaytimes.com/2017/09/08/new-uc-berkeley-program-aims-to-fast-track-path-to-silicon-valley-c-suites/"
+  },
+  {
+    "kind": "press",
+    "outlet": "Business Insider",
+    "logo": "/logos/BusinessInsiderLogo.png",
+    "date": "2017-04-22",
+    "title": "An elite university is offering a fast-track program for tech leaders that's more competitive than Stanford",
+    "url": "https://www.businessinsider.com/uc-berkeley-met-for-future-tech-leaders-2017-4"
+  },
+  {
+    "kind": "press",
+    "outlet": "Poets&Quants",
+    "logo": "/logos/PoetsAndQuantsLogo.jpg",
+    "date": "2016-08-07",
+    "title": "UC-Berkeley Launches 'Navy Seal' Program For Future Tech Leaders",
+    "url": "https://poetsandquantsforundergrads.com/news/uc-berkeley-launches-navy-seal-program-tech-leaders/2/"
+  }
+]
