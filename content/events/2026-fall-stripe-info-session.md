@@ -1,5 +1,5 @@
 ---
-title: "Stripe info session"
+title: "Stripe Info Session"
 # Only the month is known: `date` orders events (day is a placeholder), `when` is what's shown.
 date: 2026-11-10
 when: "Nov 2026"

@@ -1,5 +1,5 @@
 ---
-title: "Big/Little reveal"
+title: "Big/Little Reveal"
 # Only the month is known: `date` orders events (day is a placeholder), `when` is what's shown.
 date: 2026-10-15
 when: "Oct 2026"

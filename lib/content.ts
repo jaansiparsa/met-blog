@@ -133,9 +133,10 @@ export function getCategories(): Category[] {
 }
 
 // ---------- posts ----------
+// Cached for production builds; re-read on every request in `next dev` so edits show up.
 let postCache: Post[] | null = null
 export function getPosts(): Post[] {
-  if (postCache) return postCache
+  if (postCache && process.env.NODE_ENV === 'production') return postCache
   const authors = getAuthors()
   const cats = getCategories()
   postCache = readMarkdownDir('posts')
@@ -252,8 +253,10 @@ export interface SpeakerSeries {
   units: string
   openTo: string
   contact: string
+  grading: string | null // shown under Student involvement; null hides it
   applyUrl: string | null
   questionsUrl: string | null
+  highlightUrl: string | null
   moderators: string[]
   speakers: { slug: string; name: string; role: string; company: string; photo: string | null }[]
 }

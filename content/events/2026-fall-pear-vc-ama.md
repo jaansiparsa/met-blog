@@ -1,5 +1,5 @@
 ---
-title: "AMA with Pear VC partner Khalil Fuller"
+title: "AMA with Pear VC Partner Khalil Fuller"
 # Only the month is known: `date` orders events (day is a placeholder), `when` is what's shown.
 date: 2026-11-20
 when: "Nov 2026"

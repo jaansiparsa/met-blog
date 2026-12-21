@@ -22,8 +22,8 @@ export const metadata: Metadata = {
   // Set SITE_URL at build time (e.g. https://metstudents.studentorg.berkeley.edu) for correct share previews.
   metadataBase: process.env.SITE_URL ? new URL(process.env.SITE_URL) : undefined,
   title: {
-    default: 'M.E.T. Student Board, UC Berkeley',
-    template: '%s | M.E.T. Student Board',
+    default: 'M.E.T. Students, UC Berkeley',
+    template: '%s | M.E.T. Students',
   },
   description:
     "Events, student stories, and news from the student board of UC Berkeley's Management, Entrepreneurship & Technology program.",

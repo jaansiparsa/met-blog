@@ -8,7 +8,7 @@ export function Footer() {
       <div className="wrap grid gap-10 py-14 md:grid-cols-[1.2fr_1fr_auto] md:gap-16">
         <div className="max-w-sm">
           <p className="text-lg leading-tight">
-            <span className="font-bold">M.E.T.</span> Student Board
+            <span className="font-bold">M.E.T.</span> Students
           </p>
           <p className="mt-3 font-serif text-[1.05rem] leading-snug text-ink-soft">
             Run by students in UC Berkeley&rsquo;s Management, Entrepreneurship &amp; Technology program.

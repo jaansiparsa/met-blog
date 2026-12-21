@@ -1,7 +1,7 @@
 ---
 # Template. Files starting with "_" are never published.
 # Copy this to e.g. content/events/2027-01-24-spring-kickoff.md and edit.
-title: "Spring kickoff"
+title: "Spring Kickoff"
 date: 2027-01-24          # YYYY-MM-DD
 # when: "Fall 2026"       # optional: shown instead of the day when the exact date is unknown
 time: "6:00–8:00 pm"      # optional, shown as written

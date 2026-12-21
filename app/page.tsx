@@ -33,7 +33,11 @@ export default function HomePage() {
             A look into UC Berkeley&rsquo;s Management, Entrepreneurship &amp; Technology program.
           </h1>
           <p className="max-w-[20rem] pb-1 font-serif text-[1.2rem] leading-snug text-ink-soft">
-            Made by students, for students (past, present, and future!)
+            Made with love by{' '}
+            <Link href="/contact/" className="link text-ink">
+              students
+            </Link>
+            , for students (past, present, and future!)
           </p>
         </div>
         <PhotoMarquee photos={photos.map(({ src, caption }) => ({ src, caption }))} />

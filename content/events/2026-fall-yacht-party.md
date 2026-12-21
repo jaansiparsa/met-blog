@@ -1,5 +1,5 @@
 ---
-title: "Fall 2026 yacht party"
+title: "Fall 2026 Yacht Party"
 # Only the month is known: `date` orders events (day is a placeholder), `when` is what's shown.
 date: 2026-12-05
 when: "Dec 2026"

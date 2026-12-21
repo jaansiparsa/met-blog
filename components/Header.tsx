@@ -17,7 +17,7 @@ export function Header() {
     <header className="sticky top-0 z-50 border-b border-line bg-paper/95 backdrop-blur supports-[backdrop-filter]:bg-paper/85">
       <div className="wrap flex flex-wrap items-center gap-x-10 gap-y-1 py-3 md:py-4">
         <Link href="/" className="mr-auto text-[1.05rem] leading-none tracking-[-0.01em]">
-          <span className="font-bold">M.E.T.</span> Student Board
+          <span className="font-bold">M.E.T.</span> Students
         </Link>
         <nav aria-label="Main" className="order-last -mx-1 w-full overflow-x-auto md:order-none md:mx-0 md:w-auto">
           <ul className="flex gap-1 text-[0.95rem] md:gap-2">
