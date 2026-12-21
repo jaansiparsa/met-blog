@@ -16,7 +16,7 @@ export default function SpeakerSeriesPage() {
     ['Course', <>{s.units}, DeCal</>],
     ['Open to', s.openTo],
     ['Moderators', s.moderators.join(', ')],
-    ['Contact', <a key="c" href={`mailto:${s.contact}`} className="link">{s.contact}</a>],
+    ['Contact', <span key="c" className="flex flex-col">{s.contact.map((email) => <a key={email} href={`mailto:${email}`} className="link self-start break-all">{email}</a>)}</span>],
   ]
 
   const involvement = [
@@ -120,7 +120,14 @@ export default function SpeakerSeriesPage() {
           </a>
         ) : (
           <p className="mt-6 text-[1rem]">
-            Email questions to <a href={`mailto:${s.contact}`} className="link">{s.contact}</a>.
+            Email questions to{' '}
+            {s.contact.map((email, i) => (
+              <span key={email}>
+                {i > 0 && ' or '}
+                <a href={`mailto:${email}`} className="link">{email}</a>
+              </span>
+            ))}
+            .
           </p>
         )}
       </section>

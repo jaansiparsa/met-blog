@@ -252,7 +252,7 @@ export interface SpeakerSeries {
   where: string
   units: string
   openTo: string
-  contact: string
+  contact: string[] // one or more email addresses
   grading: string | null // shown under Student involvement; null hides it
   applyUrl: string | null
   questionsUrl: string | null
